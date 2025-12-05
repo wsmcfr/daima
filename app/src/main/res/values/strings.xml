@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">智能家居</string>
+    <string name="home">首页</string>
+    <string name="devices">设备</string>
+    <string name="scenes">场景</string>
+    <string name="settings">设置</string>
+    <string name="all_devices">全部设备</string>
+    <string name="online">在线</string>
+    <string name="offline">离线</string>
+    <string name="turn_on">开启</string>
+    <string name="turn_off">关闭</string>
+    <string name="temperature">温度</string>
+    <string name="humidity">湿度</string>
+    <string name="brightness">亮度</string>
+    <string name="scene_home">回家模式</string>
+    <string name="scene_away">离家模式</string>
+    <string name="scene_sleep">睡眠模式</string>
+    <string name="add_device">添加设备</string>
+    <string name="refresh">刷新</string>
+    <string name="loading">加载中...</string>
+    <string name="error_network">网络错误，请检查连接</string>
+    <string name="retry">重试</string>
+</resources>

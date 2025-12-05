@@ -1,0 +1,102 @@
+{
+    "devices": [
+        {
+            "product_id": "ESP8266_SmartHome",
+            "product_name": "ESP8266智能家居控制器",
+            "protocol_type": "MQTT",
+            "data_format": "json",
+            "services": [
+                {
+                    "service_id": "LED",
+                    "service_type": "LED",
+                    "description": "LED灯控制服务",
+                    "properties": [
+                        {
+                            "property_name": "switch",
+                            "data_type": "bool",
+                            "required": true,
+                            "access_mode": "RW",
+                            "description": "LED开关状态"
+                        },
+                        {
+                            "property_name": "brightness",
+                            "data_type": "int",
+                            "required": false,
+                            "access_mode": "RW",
+                            "min": 0,
+                            "max": 100,
+                            "unit": "%",
+                            "description": "LED亮度百分比"
+                        },
+                        {
+                            "property_name": "color",
+                            "data_type": "string",
+                            "required": false,
+                            "access_mode": "RW",
+                            "max_length": 7,
+                            "description": "LED颜色值，如#FFFFFF"
+                        }
+                    ],
+                    "commands": [
+                        {
+                            "command_name": "LED_Control",
+                            "paras": [
+                                {
+                                    "para_name": "switch",
+                                    "data_type": "bool",
+                                    "required": true,
+                                    "description": "开关控制"
+                                },
+                                {
+                                    "para_name": "brightness",
+                                    "data_type": "int",
+                                    "required": false,
+                                    "min": 0,
+                                    "max": 100,
+                                    "description": "亮度控制"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "service_id": "Sensor",
+                    "service_type": "Sensor",
+                    "description": "传感器数据服务",
+                    "properties": [
+                        {
+                            "property_name": "temperature",
+                            "data_type": "decimal",
+                            "required": false,
+                            "access_mode": "R",
+                            "min": -40,
+                            "max": 80,
+                            "unit": "°C",
+                            "description": "温度"
+                        },
+                        {
+                            "property_name": "humidity",
+                            "data_type": "decimal",
+                            "required": false,
+                            "access_mode": "R",
+                            "min": 0,
+                            "max": 100,
+                            "unit": "%",
+                            "description": "湿度"
+                        },
+                        {
+                            "property_name": "light",
+                            "data_type": "int",
+                            "required": false,
+                            "access_mode": "R",
+                            "min": 0,
+                            "max": 65535,
+                            "unit": "lux",
+                            "description": "光照强度"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
