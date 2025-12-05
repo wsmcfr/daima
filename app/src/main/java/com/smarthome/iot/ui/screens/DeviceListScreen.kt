@@ -196,7 +196,7 @@ private fun FilterSection(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Divider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
 

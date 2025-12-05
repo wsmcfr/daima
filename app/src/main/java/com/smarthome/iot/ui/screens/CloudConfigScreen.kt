@@ -424,10 +424,9 @@ private fun ConnectingDialog(
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator(
-                        progress = { progress },
+                        progress = progress,
                         modifier = Modifier.size(70.dp),
-                        strokeWidth = 4.dp,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        strokeWidth = 4.dp
                     )
                     Icon(
                         imageVector = Icons.Filled.Cloud,
@@ -457,12 +456,11 @@ private fun ConnectingDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 LinearProgressIndicator(
-                    progress = { progress },
+                    progress = progress,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(8.dp)
-                        .clip(RoundedCornerShape(4.dp)),
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        .clip(RoundedCornerShape(4.dp))
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))

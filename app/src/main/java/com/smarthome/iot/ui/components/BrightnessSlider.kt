@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.smarthome.iot.ui.theme.GradientEnd
 import com.smarthome.iot.ui.theme.GradientStart
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BrightnessSlider(
     brightness: Float,
@@ -113,6 +114,7 @@ fun BrightnessSlider(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ColorPicker(
     selectedColor: Color,
@@ -176,6 +178,7 @@ fun ColorPicker(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ColorButton(
     color: Color,
@@ -207,6 +210,7 @@ private fun ColorButton(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PowerButton(
     isOn: Boolean,

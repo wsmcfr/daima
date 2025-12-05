@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background circle -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"/>
+
+    <!-- House shape -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28L30,48L30,72L78,72L78,48L54,28Z"/>
+
+    <!-- Door -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M48,54L48,72L60,72L60,54L48,54Z"/>
+
+    <!-- Roof -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24L24,50L30,50L54,30L78,50L84,50L54,24Z"/>
+
+    <!-- Window -->
+    <path
+        android:fillColor="#6366F1"
+        android:pathData="M62,44L62,52L72,52L72,44L62,44Z"/>
+
+    <!-- WiFi signal -->
+    <path
+        android:fillColor="#10B981"
+        android:strokeWidth="2"
+        android:strokeColor="#10B981"
+        android:fillType="evenOdd"
+        android:pathData="M54,36 C58,36 61,38 63,41 M54,40 C56.5,40 58.5,41 60,43 M54,44 C55.5,44 56.5,44.5 57,46"/>
+
+</vector>

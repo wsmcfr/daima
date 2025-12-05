@@ -26,6 +26,7 @@ import com.smarthome.iot.ui.theme.GradientEnd
 import com.smarthome.iot.ui.theme.GradientStart
 import com.smarthome.iot.ui.theme.OnlineGreen
 import com.smarthome.iot.ui.theme.OfflineGray
+import com.smarthome.iot.viewmodel.SettingsViewModel
 import kotlinx.coroutines.flow.collectLatest
 import java.text.SimpleDateFormat
 import java.util.*

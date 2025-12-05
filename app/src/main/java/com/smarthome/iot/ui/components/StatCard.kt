@@ -158,6 +158,7 @@ fun SensorDataCard(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuickActionCard(
     title: String,

@@ -1,9 +1,9 @@
 package com.smarthome.iot.data.repository
 
-import com.smarthome.iot.BuildConfig
 import com.smarthome.iot.data.api.*
 import com.smarthome.iot.data.model.*
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -16,9 +16,13 @@ sealed class Result<out T> {
 
 @Singleton
 class DeviceRepository @Inject constructor(
-    private val api: HuaweiIoTApi
+    private val api: HuaweiIoTApi,
+    private val configRepository: ConfigRepository
 ) {
-    private val projectId: String = BuildConfig.HUAWEI_PROJECT_ID
+
+    private suspend fun getProjectId(): String {
+        return configRepository.getConfig().first().projectId
+    }
 
     /**
      * 获取设备列表
@@ -26,6 +30,11 @@ class DeviceRepository @Inject constructor(
     fun getDevices(): Flow<Result<List<Device>>> = flow {
         emit(Result.Loading)
         try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                emit(Result.Error("请先配置华为云参数"))
+                return@flow
+            }
             val response = api.getDevices(projectId)
             if (response.isSuccessful) {
                 val devices = response.body()?.devices ?: emptyList()
@@ -50,6 +59,11 @@ class DeviceRepository @Inject constructor(
     fun getDevice(deviceId: String): Flow<Result<Device>> = flow {
         emit(Result.Loading)
         try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                emit(Result.Error("请先配置华为云参数"))
+                return@flow
+            }
             val response = api.getDevice(projectId, deviceId)
             if (response.isSuccessful) {
                 response.body()?.let { device ->
@@ -69,6 +83,11 @@ class DeviceRepository @Inject constructor(
     fun getDeviceShadow(deviceId: String): Flow<Result<DeviceShadow>> = flow {
         emit(Result.Loading)
         try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                emit(Result.Error("请先配置华为云参数"))
+                return@flow
+            }
             val response = api.getDeviceShadow(projectId, deviceId)
             if (response.isSuccessful) {
                 response.body()?.let {
@@ -87,6 +106,10 @@ class DeviceRepository @Inject constructor(
      */
     suspend fun controlLed(deviceId: String, turnOn: Boolean): Result<Unit> {
         return try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                return Result.Error("请先配置华为云参数")
+            }
             val request = SetPropertiesRequest(
                 services = listOf(
                     ServiceProperty(
@@ -111,6 +134,10 @@ class DeviceRepository @Inject constructor(
      */
     suspend fun setLedBrightness(deviceId: String, brightness: Int): Result<Unit> {
         return try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                return Result.Error("请先配置华为云参数")
+            }
             val request = SetPropertiesRequest(
                 services = listOf(
                     ServiceProperty(
@@ -140,6 +167,10 @@ class DeviceRepository @Inject constructor(
         params: Map<String, Any>
     ): Result<CommandResponse> {
         return try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                return Result.Error("请先配置华为云参数")
+            }
             val command = DeviceCommand(
                 serviceId = serviceId,
                 commandName = commandName,
@@ -167,6 +198,10 @@ class DeviceRepository @Inject constructor(
         properties: Map<String, Any>
     ): Result<DeviceShadow> {
         return try {
+            val projectId = getProjectId()
+            if (projectId.isBlank()) {
+                return Result.Error("请先配置华为云参数")
+            }
             val request = UpdateShadowRequest(
                 shadow = listOf(
                     ShadowUpdateItem(
